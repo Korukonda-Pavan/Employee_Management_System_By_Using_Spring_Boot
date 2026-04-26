@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>emp-reg-page</title>
+</head> 
+<body>
+ <center>    
+ 	<h3 style="color:blue;">Employee Registartion</h3><br><br>
+ 	<form action="registration" th:object="${empdto}" style="border: 1px solid black; width: 500px; padding:15px; border-radius: 10px;">
+      <h5 style="color: red;" th:text="${invalidmsg != null ?  invalidmsg['name']:''}"></h5>
+ 		<input type="text"  placeholder="enter name" th:field="*{name}"><br><br>
+      <h5 style="color: red;" th:text="${invalidmsg != null ?  invalidmsg['email']:''}"></h5>
+ 		<input type="text" placeholder="enter email" th:field="*{email}"><br><br>
+      <h5 style="color: red;" th:text="${invalidmsg != null ?  invalidmsg['mobile']:''}"></h5>
+ 		<input type="text" placeholder="enter mobile number" th:field="*{mobile}"><br><br>
+      <h5 style="color: red;" th:text="${invalidmsg != null ?  invalidmsg['salary']:''}"></h5>
+ 		<input type="text" placeholder="enter salary" th:field="*{salary}"><br><br>
+      <h5 style="color: red;" th:text="${invalidmsg != null ?  invalidmsg['deptno']:''}"></h5>
+ 		<input type="text" placeholder="enter department number" th:field="*{deptno}"><br><br>
+      <h5 style="color: red;" th:text="${invalidmsg != null ?  invalidmsg['gender']:''}"></h5>
+ 		<input type="text" placeholder="enter gender" th:field="*{gender}"><br><br>
+      <h5 style="color: red;" th:text="${invalidmsg != null ?  invalidmsg['address']:''}"></h5>
+ 		<textarea rows="4" cols="50" placeholder="enter address" th:field="*{address}"></textarea><br><br>
+ 		<input type="submit" value="Register">
+ 	</form>
+ </center>
+</body>
+</html>

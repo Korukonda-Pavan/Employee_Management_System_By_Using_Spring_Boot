@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>employee-data-page</title>
+</head>
+<style>
+table, th, td {
+  border: 1px solid black;
+  border-collapse: collapse;
+  text-align: center;
+  padding:5px;
+}
+th{
+	color:blue;
+}
+form{
+display:inline; 
+}
+</style>
+<body>
+	<center>
+		<h3>Employee-Details</h3>
+		
+		
+		<form action="filterby" method="post">
+					<input type="text" placeholder="Enter Name OR Email OR Gender OR Address" name="filterdata" style="width: 300px;">
+					<input type="submit" value="Search">
+		</form>
+		<br><br>
+		
+		<table style="width:100%">
+  <tr>
+    <th>Emp_Id</th>
+    <th>Emp_Name</th>
+    <th>Emp_EmailId</th>
+    <th>Emp_Mobile</th>
+    <th>Emp_DeptNo</th>
+    <th>Emp_Salary</th>
+    <th>Emp_Gender</th>
+    <th>Emp_Address</th>
+    <th style="width: 200px;">Action</th>
+  </tr>
+  <tr th:each="emp:${AllEmployeeData}">
+    <td th:text="${emp.empid}"></td>
+    <td th:text="${emp.name}"></td>
+    <td th:text="${emp.email}"></td>
+    <td th:text="${emp.mobile}"></td>
+    <td th:text="${emp.deptno}"></td>
+    <td th:text="${emp.salary}"></td>
+    <td th:text="${emp.gender}"></td>
+    <td th:text="${emp.address}"></td>
+    <td> 
+    	  <form action="updateById">
+    	      	  <input th:value="${emp.empid}" name="empid" hidden="true">
+    		<input type="submit" value="Update" style="color: green">
+    	</form>&nbsp;
+    	  <form action="deleteById">
+    	  <input th:value="${emp.empid}" name="empid" hidden="true">
+    		<input type="submit" value="Delete" style="color: red">
+    	</form>
+    </td>
+  </tr>
+ 
+</table>
+		
+	
+	</center>
+</body>
+</html>

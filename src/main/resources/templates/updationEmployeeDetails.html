@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>emp-updation-page</title>
+</head> 
+<body>
+ <center>    
+ 	<h3 style="color:blue;">Employee-Updation</h3><br><br>
+ 	<form action="updateEmployee" method="post" th:object="${empdto}">
+    <input type="text" th:field="*{empid}" readonly><br>
+    <input type="text" th:field="*{name}"><br>
+    <input type="text" th:field="*{email}"><br>
+    <input type="text" th:field="*{mobile}"><br>
+    <input type="text" th:field="*{salary}"><br>
+    <input type="text" th:field="*{deptno}" readonly><br>
+    <input type="text" th:field="*{gender}"><br>
+    <input type="text" th:field="*{address}"><br>
+	<br>
+    <input type="submit" value="Update">
+</form>
+
+ </center>
+</body>
+</html>
